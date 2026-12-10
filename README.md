@@ -8,9 +8,4 @@ The computer picks a random number from 1 to 100. You have 10 attempts to guess 
 
 ## How to build and run
 
-On Windows, with the g++ compiler installed:
-
-```
-g++ main.cpp -o main
-.\main.exe
-```
+Download the file guess-the-number.exe and run it
