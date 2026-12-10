@@ -10,7 +10,7 @@ The computer picks a random number from 1 to 100. You have 10 attempts to guess 
 
 ### Option 1: Download (Windows only)
 1. Open the **Releases** section on the right side of this page.
-2. Download `Sours code.zip`.
+2. Download `Source code (zip)`.
 3. Double-click the file to play.
 
 Windows may show a warning for files from unknown publishers. If you prefer, you can build the game yourself from the source code.
