@@ -39,6 +39,10 @@ int main() {
                     std::cin >> maxNumber;
                     std::cout << "Max number set" << std::endl;
 
+                    if (maxNumber == 0) {
+                        return 0;
+                    }
+
                     secondMenu = 1;
                 } else if (settChoice == 2) {
                     std::cout << "Enter max attempt" << std::endl;
