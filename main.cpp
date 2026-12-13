@@ -2,66 +2,71 @@
 #include <cstdlib>
 #include <ctime>
 
-int main() {
-    std::srand(std::time(nullptr));
+void showSettings(int& maxNumber, int& lastAttempt) {
+    bool inSettings = true;
 
-    int firstMenu = 1;
-    int secondMenu = 1;
-    int playAgain = 0;
-    int plrChoice;
-    int lastAttempt = 10;
-    int maxNumber = 100;
+    while (inSettings) {
+        int settChoice = 0;
+        std::cout << "[1] Max number: " << maxNumber << std::endl;
+        std::cout << "[2] Number of attempts: " << lastAttempt << std::endl;
+        std::cout << "[3] Back" << std::endl;
+        std::cin >> settChoice;
 
-    while (firstMenu == 1) {
-        firstMenu = 0;
+        if (settChoice == 1 || settChoice == 2) {
+            int value = 0;
+            std::cout << "Enter a new value: ";
+            std::cin >> value;
 
-        std::cout << "Play - 1" << std::endl;
-        std::cout << "Settings - 2" << std::endl;
-        std::cout << "Exit - 3" << std::endl;
+            if (value < 1) {
+                std::cout << "The value must be at least 1" << std::endl;
+            } else if (settChoice == 1) {
+                maxNumber = value;
+                std::cout << "Max number set" << std::endl;
+            } else {
+                lastAttempt = value;
+                std::cout << "Number of attempts set" << std::endl;
+            }
+        } else if (settChoice == 3) {
+            inSettings = false;
+        } else {
+            std::cout << "Unknown choice" << std::endl;
+        }
+    }
+}
+
+void showMenu(int& playAgain, int& maxNumber, int& lastAttempt) {
+    bool inMenu = true;
+
+    while (inMenu) {
+        int plrChoice = 0;
+
+        std::cout << "[1] Play" << std::endl;
+        std::cout << "[2] Settings" << std::endl;
+        std::cout << "[3] Exit" << std::endl;
         std::cin >> plrChoice;
 
         if (plrChoice == 1) {
             playAgain = 1;
+            inMenu = false;
         } else if (plrChoice == 2) {
-            int settChoice;
-
-            secondMenu = 1;
-            while (secondMenu == 1) {
-                secondMenu = 0;
-
-                std::cout << "Max number: " << maxNumber << " - 1" << std::endl;
-                std::cout << "Number of attempts: " << lastAttempt << " - 2" << std::endl;
-                std::cout << "Exit - 3" << std::endl;
-                std::cin >> settChoice;
-            
-                if (settChoice == 1) {
-                    std::cout << "Enter max number" << std::endl;
-                    std::cin >> maxNumber;
-                    std::cout << "Max number set" << std::endl;
-
-                    if (maxNumber == 0) {
-                        return 0;
-                    }
-
-                    secondMenu = 1;
-                } else if (settChoice == 2) {
-                    std::cout << "Enter max attempt" << std::endl;
-                    std::cin >> lastAttempt;
-                    std::cout << "Number of attempts set" << std::endl;
-
-                    secondMenu = 1;
-                } else if (settChoice == 3) {
-                    firstMenu = 1;
-                } else {
-                    return 0;
-                }
-            }
+            showSettings(maxNumber, lastAttempt);
         } else if (plrChoice == 3) {
             playAgain = 0;
+            inMenu = false;
         } else {
-            return 0;
+            std::cout << "Unknown choice" << std::endl;
         }
     }
+}
+
+int main() {
+    std::srand(std::time(nullptr));
+
+    int playAgain = 0;
+    int lastAttempt = 10;
+    int maxNumber = 100;
+
+    showMenu(playAgain, maxNumber, lastAttempt);
 
     while (playAgain == 1) {
         int number = std::rand() % maxNumber + 1;
@@ -92,6 +97,17 @@ int main() {
 
         std::cout << "Play again? (1 - yes, 0 - no)" << std::endl;
         std::cin >> playAgain;
+
+        if (playAgain == 0) {
+            int exit;
+            std::cout << "[1] Back to menu" << std::endl;
+            std::cout << "[2] Exit" << std::endl;
+            std::cin >> exit;
+
+            if (exit == 1) {
+                showMenu(playAgain, maxNumber, lastAttempt);
+            }
+        }
     }
 
     std::cout << "Thanks for playing!" << std::endl;
