@@ -73,7 +73,6 @@ int main() {
         int attempt = 1;
         int plrNumber = -1;
 
-
         while (plrNumber != number && attempt < lastAttempt + 1) {
             std::cout << "Attempt: " << attempt << std::endl;
             std::cout << "Enter a number" << std::endl;
