@@ -59,15 +59,7 @@ void showMenu(int& playAgain, int& maxNumber, int& lastAttempt) {
     }
 }
 
-int main() {
-    std::srand(std::time(nullptr));
-
-    int playAgain = 0;
-    int lastAttempt = 10;
-    int maxNumber = 100;
-
-    showMenu(playAgain, maxNumber, lastAttempt);
-
+int round(int& playAgain, int& maxNumber, int& lastAttempt) {
     while (playAgain == 1) {
         int number = std::rand() % maxNumber + 1;
         int attempt = 1;
@@ -99,15 +91,37 @@ int main() {
 
         if (playAgain == 0) {
             int exit;
-            std::cout << "[1] Back to menu" << std::endl;
-            std::cout << "[2] Exit" << std::endl;
-            std::cin >> exit;
+            bool loop = true;
 
-            if (exit == 1) {
-                showMenu(playAgain, maxNumber, lastAttempt);
+            while (loop) {
+                std::cout << "[1] Back to menu" << std::endl;
+                std::cout << "[2] Exit" << std::endl;
+                std::cin >> exit;
+
+                if (exit == 1) {
+                    loop = false;
+                    showMenu(playAgain, maxNumber, lastAttempt);
+                } else if (exit == 2) {
+                    return 0;
+                } else {
+                    std::cout << "Unknown choice" << std::endl;
+                }
             }
         }
     }
+    
+    return 0;
+}
+
+int main() {
+    std::srand(std::time(nullptr));
+
+    int playAgain = 0;
+    int lastAttempt = 10;
+    int maxNumber = 100;
+
+    showMenu(playAgain, maxNumber, lastAttempt);
+    round(playAgain, maxNumber, lastAttempt);
 
     std::cout << "Thanks for playing!" << std::endl;
     return 0;
