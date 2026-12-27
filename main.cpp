@@ -36,10 +36,9 @@ void showSettings(int& maxNumber, int& lastAttempt) {
 
 void showMenu(int& playAgain, int& maxNumber, int& lastAttempt) {
     bool inMenu = true;
+    int plrChoice = 0;
 
     while (inMenu) {
-        int plrChoice = 0;
-
         std::cout << "[1] Play" << std::endl;
         std::cout << "[2] Settings" << std::endl;
         std::cout << "[3] Exit" << std::endl;
@@ -70,12 +69,18 @@ int round(int& playAgain, int& maxNumber, int& lastAttempt) {
             std::cout << "Enter a number" << std::endl;
             std::cin >> plrNumber;
 
-            if (plrNumber > number) {
-                std::cout << "Too high" << std::endl;
-                attempt++;
-            } else if (plrNumber < number) {
-                std::cout << "Too low" << std::endl;
-                attempt++;
+            if (plrNumber > maxNumber) {
+                std::cout << "The max number is " << maxNumber << std::endl;
+            } else if (plrNumber < 0) {
+                std::cout << "The min number is 0" << std::endl;
+            } else {
+                if (plrNumber > number) {
+                    std::cout << "Too high" << std::endl;
+                    attempt++;
+                } else if (plrNumber < number) {
+                    std::cout << "Too low" << std::endl;
+                    attempt++;
+                }
             }
         }
 
@@ -86,26 +91,36 @@ int round(int& playAgain, int& maxNumber, int& lastAttempt) {
             std::cout << "The number was " << number << std::endl;
         }
 
-        std::cout << "Play again? (1 - yes, 0 - no)" << std::endl;
-        std::cin >> playAgain;
+        bool playAgainLoop = true;
 
-        if (playAgain == 0) {
-            int exit;
-            bool loop = true;
+        while (playAgainLoop) {
+            std::cout << "Play again? (1 - yes, 0 - no)" << std::endl;
+            std::cin >> playAgain;
 
-            while (loop) {
-                std::cout << "[1] Back to menu" << std::endl;
-                std::cout << "[2] Exit" << std::endl;
-                std::cin >> exit;
+            if (playAgain == 0) {
+                int exit;
+                bool loop = true;
+                playAgainLoop = false;
 
-                if (exit == 1) {
-                    loop = false;
-                    showMenu(playAgain, maxNumber, lastAttempt);
-                } else if (exit == 2) {
-                    return 0;
-                } else {
-                    std::cout << "Unknown choice" << std::endl;
+                while (loop) {
+                    std::cout << "[1] Back to menu" << std::endl;
+                    std::cout << "[2] Exit" << std::endl;
+                    std::cin >> exit;
+
+                    if (exit == 1) {
+                        loop = false;
+                        showMenu(playAgain, maxNumber, lastAttempt);
+                    } else if (exit == 2) {
+                        return 0;
+                    } else {
+                        std::cout << "Unknown choice" << std::endl;
+                    }
                 }
+            } else if (playAgain == 1) {
+                playAgainLoop = false;
+            } else {
+                playAgain = 0;
+                std::cout << "Unknown choice" << std::endl;
             }
         }
     }
